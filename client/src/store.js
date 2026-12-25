@@ -60,7 +60,6 @@ const initialState = {
   user: null,
   expenses: [],
   categories: [],
-  loading: false,
   error: ''
 };
 
@@ -87,16 +86,15 @@ const appSlice = createSlice({
   },
   extraReducers(builder) {
     builder
-      .addCase(signIn.pending, (state) => { state.loading = true; state.error = ''; })
-      .addCase(signIn.fulfilled, (state, action) => { state.loading = false; state.user = action.payload; })
-      .addCase(signIn.rejected, (state, action) => { state.loading = false; state.error = action.error.message; })
-      .addCase(loadAppData.pending, (state) => { state.loading = true; state.error = ''; })
+      .addCase(signIn.pending, (state) => { state.error = ''; })
+      .addCase(signIn.fulfilled, (state, action) => { state.user = action.payload; })
+      .addCase(signIn.rejected, (state, action) => { state.error = action.error.message; })
+      .addCase(loadAppData.pending, (state) => { state.error = ''; })
       .addCase(loadAppData.fulfilled, (state, action) => {
-        state.loading = false;
         state.expenses = action.payload.expenses;
         state.categories = action.payload.categories;
       })
-      .addCase(loadAppData.rejected, (state, action) => { state.loading = false; state.error = action.error.message; })
+      .addCase(loadAppData.rejected, (state, action) => { state.error = action.error.message; })
       .addCase(saveExpense.fulfilled, (state, action) => {
         const index = state.expenses.findIndex((item) => item._id === action.payload._id);
         if (index >= 0) state.expenses[index] = action.payload;

@@ -115,7 +115,7 @@ function AccountDropdown({ user, onSignOut }) {
   );
 }
 
-function Login({ busy, error, onLogin, onError, theme, onToggleTheme, accent, onAccentChange }) {
+function Login({ error, onLogin, onError, theme, onToggleTheme, accent, onAccentChange }) {
   return (
     <main className="login-screen">
       <AccentPicker accent={accent} onChange={onAccentChange} className="login-accent-picker" />
@@ -130,7 +130,6 @@ function Login({ busy, error, onLogin, onError, theme, onToggleTheme, accent, on
             ? <GoogleLogin onSuccess={(result) => onLogin(result.credential)} onError={onError} text="continue_with" shape="pill" />
             : <button className="google-button" disabled><span className="google-g">G</span>Configure Google sign-in</button>}
         </div>
-        {busy && <small className="login-progress">Connecting your account…</small>}
         {error && <div className="error-box">{error}</div>}
         <small>Private by design. Your data belongs to you.</small>
       </div>
@@ -217,7 +216,7 @@ function CategoryManager({ categories, onSave, onClose }) {
 
 function App() {
   const dispatch = useDispatch();
-  const { user, expenses, categories, loading, error } = useSelector((state) => state.app);
+  const { user, expenses, categories, error } = useSelector((state) => state.app);
   const [activePage, setActivePage] = useState('Overview');
   const [modal, setModal] = useState(null);
   const [dateRange, setDateRange] = useState('This month');
@@ -324,7 +323,7 @@ function App() {
     await dispatch(saveCategories(values)).unwrap();
     setModal(null);
   };
-  if (!user) return <Login busy={loading} error={error} onLogin={handleSignIn} onError={() => dispatch(setError('Google sign-in failed. Please try again.'))} theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} accent={accent} onAccentChange={setAccent} />;
+  if (!user) return <Login error={error} onLogin={handleSignIn} onError={() => dispatch(setError('Google sign-in failed. Please try again.'))} theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} accent={accent} onAccentChange={setAccent} />;
 
   return (
     <div className="app-shell">

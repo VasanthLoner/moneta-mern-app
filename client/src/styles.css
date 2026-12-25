@@ -258,7 +258,6 @@ tr:hover .row-actions { opacity: 1; }
 .google-button:hover { background: #faf9fc; border-color: #d8d6e5; }
 .google-g { color: #4285f4; font: 700 16px Arial; }
 .login-card > small { display: block; margin-top: 22px; color: #aaa9b6; text-align: center; font-size: 10px; }
-.login-progress { display: block; color: #868596; text-align: center; font-size: 10px; }
 .error-box { margin-top: 13px; padding: 10px; border: 1px solid #f1dada; border-radius: 7px; color: #a65358; background: #fff7f7; font-size: 10px; }
 .login-art { min-height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f1efff; }
 .login-art::before, .login-art::after { content: ''; position: absolute; border: 1px solid #dcd8fa; border-radius: 50%; width: 600px; height: 600px; }
