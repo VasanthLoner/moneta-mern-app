@@ -486,3 +486,499 @@ tr:hover .row-actions { opacity: 1; }
 .recharts-area-curve { stroke: var(--accent-color) !important; }
 #spendFill stop { stop-color: var(--accent-color); }
 .recharts-active-dot circle { fill: var(--accent-color); }
+
+
+/* Mobile-first navigation and transaction layout */
+.mobile-menu-button,
+.mobile-topbar-brand,
+.mobile-drawer,
+.mobile-drawer-backdrop { display: none; }
+
+@media (max-width: 800px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 62px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    align-items: center;
+    background: color-mix(in srgb, var(--surface, #fff) 92%, transparent);
+    backdrop-filter: blur(16px);
+  }
+  .mobile-menu-button {
+    display: inline-grid;
+    width: 40px;
+    height: 40px;
+    justify-self: start;
+    color: var(--ink);
+  }
+  .mobile-topbar-brand {
+    display: block;
+    justify-self: center;
+    color: var(--ink);
+    text-decoration: none;
+    font: 800 20px var(--font-display);
+    letter-spacing: -.8px;
+  }
+  .mobile-topbar-brand span { color: var(--accent-color); }
+  .breadcrumb { display: none; }
+  .top-actions { justify-self: end; gap: 8px; }
+  .top-actions .accent-picker-wrap,
+  .top-actions .theme-toggle { display: none; }
+  .avatar-button > svg { display: none; }
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    border: 0;
+    background: rgba(20, 19, 31, .42);
+    backdrop-filter: blur(2px);
+  }
+  .mobile-drawer {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(310px, 86vw);
+    padding: 22px 18px 18px;
+    flex-direction: column;
+    background: #fff;
+    border-right: 1px solid #eeedf3;
+    box-shadow: 18px 0 48px rgba(25, 22, 48, .14);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform .26s cubic-bezier(.2,.75,.25,1), visibility .26s;
+  }
+  .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+  .mobile-drawer-heading { display: flex; align-items: center; justify-content: space-between; }
+  .mobile-drawer-heading .brand { padding: 0; }
+  .mobile-drawer-close { width: 38px; height: 38px; }
+  .mobile-drawer .workspace-label { margin: 38px 9px 13px; }
+  .mobile-drawer .main-nav { display: grid; gap: 7px; margin: 0; }
+  .mobile-drawer .nav-item {
+    display: flex;
+    justify-content: flex-start;
+    gap: 13px;
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+  .mobile-drawer-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid #eeecf9;
+    border-radius: 12px;
+    color: var(--accent-color);
+    background: #f8f7ff;
+  }
+  .mobile-drawer-tip span { display: grid; gap: 5px; }
+  .mobile-drawer-tip b { color: #494859; font-size: 11px; }
+  .mobile-drawer-tip small { color: #9291a2; font-size: 10px; line-height: 1.5; }
+  .mobile-drawer-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 14px 2px 0;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-drawer-profile .user-avatar { width: 35px; height: 35px; }
+  .mobile-drawer-profile .profile-name { flex: 1; }
+  .mobile-drawer-profile .profile-name b { font-size: 11px; }
+  .mobile-drawer-profile .profile-name small { font-size: 9px; }
+  .mobile-drawer-profile .signout { display: grid; }
+  .page-content { padding: 23px 17px 36px; }
+  .charts-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .topbar { height: 60px; padding: 0 12px; }
+  .top-actions { gap: 5px; }
+  .page-content { padding: 20px 13px 32px; }
+  .page-heading { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 19px; }
+  .page-heading .button-primary { width: 100%; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .stat-card { padding: 13px 11px 15px; }
+  .stat-title { font-size: 9px; }
+  .stat-value { font-size: clamp(14px, 4.4vw, 19px); overflow-wrap: anywhere; white-space: normal; }
+  .charts-grid { gap: 12px; }
+  .trend-panel, .breakdown-panel, .transactions-panel { padding-right: 12px; padding-left: 12px; }
+  .trend-chart { height: 155px; }
+  .transaction-toolbar { flex-wrap: wrap; }
+  .search-field { max-width: none; flex-basis: 100%; }
+  .filter-select { flex: 1; min-width: 0; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table, .table-wrap tbody { display: block; width: 100%; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: grid; gap: 9px; padding: 2px 0 14px; }
+  .table-wrap tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--card, #fff);
+  }
+  .table-wrap td {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    font-size: 10px;
+  }
+  .table-wrap td:first-child { grid-column: 1 / -1; }
+  .table-wrap td[data-label="Category"] { grid-column: 1; }
+  .table-wrap td[data-label="Date"] { grid-column: 1; color: var(--muted); }
+  .table-wrap td[data-label="Amount"] { grid-column: 2; grid-row: 2 / span 2; justify-content: flex-end; font-size: 12px; }
+  .table-wrap td:last-child { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .table-wrap td[data-label="Category"]::before {
+    content: "CATEGORY";
+    margin-right: 7px;
+    color: #aaa9b5;
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+  .table-wrap td[data-label="Date"]::before {
+    content: "DATE";
+    margin-right: 7px;
+    color: #aaa9b5;
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+  .row-actions { opacity: 1; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .category-card { padding: 15px; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal { width: 100%; max-width: none; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 400px) {
+  .topbar { padding: 0 8px; }
+  .top-actions { gap: 3px; }
+  .top-actions .notification { width: 29px; }
+  .page-content { padding-right: 10px; padding-left: 10px; }
+  .mobile-drawer { width: min(290px, 88vw); }
+}
+
+:root[data-theme='dark'] .mobile-drawer {
+  background: #252432;
+  border-color: #3a3948;
+}
+:root[data-theme='dark'] .mobile-drawer-tip {
+  background: #211f32;
+  border-color: #45405e;
+}
+:root[data-theme='dark'] .mobile-drawer-tip b { color: #eeedf5; }
+:root[data-theme='dark'] .mobile-drawer-tip small { color: #aaa9b8; }
+:root[data-theme='dark'] .mobile-drawer-profile { border-color: #3a3948; }
+:root[data-theme='dark'] .table-wrap tr { background: #201f2b; border-color: #383846; }
+
+
+/* ==================================================
+   GOINDHA GLASS UI OVERRIDES
+   Added on top of the original, working stylesheet.
+   Keeps the original layout and responsive rules intact.
+   ================================================== */
+
+:root {
+  --glass-tint: #b8a9f5;
+  --glass-panel-bg: color-mix(in srgb, rgba(255,255,255,.70) 72%, var(--glass-tint) 28%);
+  --glass-panel-border: color-mix(in srgb, rgba(255,255,255,.9) 68%, var(--glass-tint) 32%);
+  --glass-panel-shadow: 0 12px 32px rgba(55, 45, 100, .07),
+                        inset 0 1px 0 rgba(255,255,255,.78);
+}
+
+/* Soft background makes the translucency visible. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--glass-tint) 24%, transparent), transparent 40%),
+    radial-gradient(ellipse at 88% 32%, rgba(183, 204, 255, .18), transparent 36%),
+    #f7f8fb;
+}
+
+/* Apply glass only to existing app surfaces; preserve their dimensions. */
+.sidebar,
+.topbar,
+.panel,
+.stat-card,
+.category-card,
+.sidebar-tip,
+.account-menu,
+.accent-menu,
+.notification-panel,
+.modal {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--glass-panel-border);
+  box-shadow: var(--glass-panel-shadow);
+}
+
+.sidebar {
+  background: rgba(255,255,255,.68);
+}
+
+.topbar {
+  background: rgba(255,255,255,.62);
+}
+
+.panel,
+.stat-card,
+.category-card {
+  background: color-mix(in srgb, rgba(255,255,255,.68) 78%, var(--glass-tint) 22%);
+}
+
+.sidebar-tip {
+  background: color-mix(in srgb, rgba(255,255,255,.64) 78%, var(--glass-tint) 22%);
+}
+
+.account-menu,
+.accent-menu,
+.notification-panel {
+  background: rgba(255,255,255,.82);
+}
+
+.modal {
+  background: rgba(255,255,255,.88);
+  border-radius: 16px;
+}
+
+/* Keep controls readable and interactive. */
+.field-label input,
+.field-label select,
+.add-category input,
+.add-subcategory input,
+.search-field,
+.filter-select {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Dark theme: retain the original dark palette, with translucent surfaces. */
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--glass-tint) 17%, transparent), transparent 42%),
+    radial-gradient(ellipse at 88% 32%, rgba(74, 91, 145, .13), transparent 38%),
+    #15151d;
+}
+
+:root[data-theme='dark'] .sidebar,
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .category-card,
+:root[data-theme='dark'] .sidebar-tip,
+:root[data-theme='dark'] .account-menu,
+:root[data-theme='dark'] .accent-menu,
+:root[data-theme='dark'] .notification-panel,
+:root[data-theme='dark'] .modal {
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  border-color: color-mix(in srgb, var(--glass-tint) 25%, #454253 75%);
+  box-shadow: 0 14px 36px rgba(0,0,0,.18),
+              inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+:root[data-theme='dark'] .sidebar,
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .category-card,
+:root[data-theme='dark'] .sidebar-tip,
+:root[data-theme='dark'] .account-menu,
+:root[data-theme='dark'] .accent-menu,
+:root[data-theme='dark'] .notification-panel,
+:root[data-theme='dark'] .modal {
+  background: rgba(31, 30, 43, .76);
+}
+
+/* Fallback for browsers without backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px))) {
+  .sidebar,
+  .topbar,
+  .panel,
+  .stat-card,
+  .category-card,
+  .sidebar-tip,
+  .account-menu,
+  .accent-menu,
+  .notification-panel,
+  .modal {
+    background: color-mix(in srgb, white 88%, var(--glass-tint) 12%);
+  }
+
+  :root[data-theme='dark'] .sidebar,
+  :root[data-theme='dark'] .topbar,
+  :root[data-theme='dark'] .panel,
+  :root[data-theme='dark'] .stat-card,
+  :root[data-theme='dark'] .category-card,
+  :root[data-theme='dark'] .sidebar-tip,
+  :root[data-theme='dark'] .account-menu,
+  :root[data-theme='dark'] .accent-menu,
+  :root[data-theme='dark'] .notification-panel,
+  :root[data-theme='dark'] .modal {
+    background: #211f2e;
+  }
+}
+
+
+/* ==================================================
+   GOINDHA LIVE APPEARANCE CONTROLS
+   Uses the values set on document.documentElement by App.jsx.
+   ================================================== */
+
+:root {
+  --accent-color: #766be5;
+  --accent-soft: color-mix(in srgb, var(--accent-color) 14%, white);
+  --glass-tint: #b8a9f5;
+  --glass-strength: 34%;
+  --surface-glass: color-mix(in srgb, rgba(255,255,255,.76) calc(100% - var(--glass-strength)), var(--glass-tint) var(--glass-strength));
+  --surface-glass-border: color-mix(in srgb, #fff 52%, var(--glass-tint) 48%);
+}
+
+:root[data-theme='dark'] {
+  --accent-soft: color-mix(in srgb, var(--accent-color) 24%, #1e1e29);
+  --surface-glass: color-mix(in srgb, rgba(31,30,43,.82) 68%, var(--glass-tint) 32%);
+  --surface-glass-border: color-mix(in srgb, #454253 65%, var(--glass-tint) 35%);
+}
+
+/* Accent: interactive and selected states */
+.brand-mark,
+.button-primary,
+.new-category-card > span {
+  background-color: var(--accent-color);
+}
+.brand-period,
+.page-heading h1 em,
+.login-card h1 em,
+.mobile-topbar-brand span,
+.art-label,
+.text-button,
+.small-add {
+  color: var(--accent-color);
+}
+.nav-item:hover,
+.nav-item.active,
+.account-menu > button:hover,
+.accent-option:hover,
+.accent-option[aria-checked='true'],
+.icon-button:hover,
+.row-actions button:hover {
+  color: var(--accent-color);
+  background: var(--accent-soft);
+}
+.type-toggle button.selected {
+  color: var(--accent-color);
+  background: color-mix(in srgb, white 88%, var(--accent-color) 12%);
+}
+:root[data-theme='dark'] .type-toggle button.selected {
+  color: color-mix(in srgb, var(--accent-color) 72%, white);
+  background: color-mix(in srgb, #353344 78%, var(--accent-color) 22%);
+}
+.field-label input:focus,
+.field-label select:focus,
+.add-category input:focus,
+.add-subcategory input:focus,
+.amount-input:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 18%, transparent);
+}
+.violet-line {
+  background: linear-gradient(90deg, transparent, var(--accent-color));
+}
+.art-chart i {
+  background: linear-gradient(180deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 42%, white));
+}
+
+/* Glass tint: all major surfaces visibly respond to the glass color picker. */
+.sidebar,
+.topbar,
+.panel,
+.stat-card,
+.category-card,
+.sidebar-tip,
+.account-menu,
+.accent-menu,
+.notification-panel,
+.modal,
+.mobile-drawer,
+.mobile-drawer-tip,
+.floating-note,
+.art-card {
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  border-color: var(--surface-glass-border);
+}
+.sidebar,
+.topbar,
+.panel,
+.stat-card,
+.category-card,
+.sidebar-tip,
+.account-menu,
+.accent-menu,
+.notification-panel,
+.modal,
+.mobile-drawer,
+.mobile-drawer-tip,
+.floating-note,
+.art-card {
+  background: var(--surface-glass);
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--glass-tint) 34%, transparent), transparent 43%),
+    radial-gradient(ellipse at 88% 32%, color-mix(in srgb, var(--glass-tint) 20%, transparent), transparent 40%),
+    #f7f8fb;
+}
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] .app-shell,
+:root[data-theme='dark'] .main-content {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--glass-tint) 23%, transparent), transparent 43%),
+    #15151d;
+}
+:root[data-theme='dark'] .sidebar,
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .category-card,
+:root[data-theme='dark'] .sidebar-tip,
+:root[data-theme='dark'] .account-menu,
+:root[data-theme='dark'] .accent-menu,
+:root[data-theme='dark'] .notification-panel,
+:root[data-theme='dark'] .modal,
+:root[data-theme='dark'] .mobile-drawer,
+:root[data-theme='dark'] .mobile-drawer-tip,
+:root[data-theme='dark'] .floating-note,
+:root[data-theme='dark'] .art-card {
+  background: var(--surface-glass);
+  border-color: var(--surface-glass-border);
+}
+
+/* Preserve contrast and keep form controls solid/readable. */
+.field-label input,
+.field-label select,
+.add-category input,
+.add-subcategory input,
+.search-field,
+.filter-select,
+.amount-input {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
