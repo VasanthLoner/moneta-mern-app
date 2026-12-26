@@ -328,7 +328,7 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActivePage('Overview'); }}><span className="brand-mark"><Wallet size={20} /></span><span>moneta<span className="brand-period">.</span></span></a>
+        <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActivePage('Overview'); }}><span className="brand-mark"><Wallet size={20} /></span><span>Goindha<span className="brand-period">.</span></span></a>
         <div className="workspace-label">WORKSPACE</div>
         <nav className="main-nav">
           <button className={activePage === 'Overview' ? 'nav-item active' : 'nav-item'} title="Overview" onClick={() => setActivePage('Overview')}><LayoutDashboard size={18} /> Overview</button>
